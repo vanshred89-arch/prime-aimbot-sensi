@@ -1,0 +1,288 @@
+// ==================== ANIME INTRO ====================
+function spawnParticles() {
+  const intro = document.getElementById('anime-intro');
+  if (!intro) return;
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 120 + Math.random() * 280;
+    p.style.left = '50%'; p.style.top = '50%';
+    p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+    p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+    p.style.animationDelay = `${0.9 + Math.random() * 0.5}s`;
+    intro.appendChild(p);
+  }
+}
+function skipIntro() {
+  const intro = document.getElementById('anime-intro');
+  if (!intro) return;
+  intro.classList.add('fade-out');
+  setTimeout(() => intro.remove(), 800);
+}
+window.addEventListener('DOMContentLoaded', () => {
+  if (document.getElementById('anime-intro')) {
+    spawnParticles();
+    setTimeout(() => { if (document.getElementById('anime-intro')) skipIntro(); }, 3200);
+  }
+});
+
+// ==================== CODE WINDOW TABS ====================
+const codeTabs = {
+  main: {
+    title: "Prime Aimbot — Nebula",
+    lines: [
+      `<span class="text-neutral-500">— Prime Aimbot 2.0 • Headshot Lock Demo</span>`,
+      `<span class="text-purple-400">local</span> Players = game:<span class="text-blue-400">GetService</span>(<span class="text-emerald-400">"Players"</span>)`,
+      `<span class="text-purple-400">local</span> player = Players.LocalPlayer`, `&nbsp;`,
+      `<span class="text-purple-400">local</span> <span class="text-purple-400">function</span> <span class="text-blue-400">lockTarget</span>(target)`,
+      `  PrimeAimbot.Snap(target, <span class="text-orange-400">0.1</span>)`,
+      `<span class="text-purple-400">end</span>`, `&nbsp;`,
+      `<span class="text-purple-400">while</span> task.<span class="text-blue-400">wait</span>(<span class="text-orange-400">0.5</span>) <span class="text-purple-400">do</span>`,
+      `  <span class="text-blue-400">lockTarget</span>(<span class="text-emerald-400">"Head"</span>, player.Name)`
+    ]
+  },
+  aimbot: {
+    title: "aimbot.lua — Precision Core",
+    lines: [
+      `<span class="text-neutral-500">— Aim Engine Configuration</span>`,
+      `PrimeAimbot.Config = {`,
+      `  FOV = <span class="text-orange-400">120</span>,`,
+      `  Smoothness = <span class="text-orange-400">0.15</span>,`,
+      `  Hitbox = <span class="text-emerald-400">"Head"</span>,`,
+      `  Prediction = <span class="text-purple-400">true</span>,`,
+      `  VisibilityCheck = <span class="text-purple-400">true</span>`, `}`,
+      `PrimeAimbot:<span class="text-blue-400">Enable</span>(<span class="text-emerald-400">"NeuralLock"</span>)`,
+      `PrimeAimbot:<span class="text-blue-400">SilentAim</span>(<span class="text-purple-400">false</span>)`
+    ]
+  },
+  esp: {
+    title: "esp.lua — Overlay Renderer",
+    lines: [
+      `<span class="text-neutral-500">— ESP Box & Skeleton Renderer</span>`,
+      `<span class="text-purple-400">local</span> ESP = PrimeAimbot:<span class="text-blue-400">CreateOverlay</span>()`,
+      `ESP.Boxes = <span class="text-purple-400">true</span>`, `ESP.HealthBars = <span class="text-purple-400">true</span>`,
+      `ESP.Distance = <span class="text-purple-400">true</span>`, `ESP.Skeleton = <span class="text-emerald-400">"Cyan"</span>`,
+      `ESP.StreamProof = <span class="text-purple-400">true</span>`, `&nbsp;`,
+      `ESP:<span class="text-blue-400">Render</span>(Players:GetPlayers())`
+    ]
+  }
+};
+
+function switchCodeTab(key) {
+  const container = document.getElementById('code-container');
+  if (!container) return;
+  const tab = codeTabs[key];
+  document.getElementById('window-title').textContent = tab.title;
+  const lineNumbers = tab.lines.map((_, i) => `<div>${i + 1}</div>`).join('');
+  const codeLines = tab.lines.map(l => `<div>${l}</div>`).join('');
+  container.innerHTML = `<div class="text-neutral-600 select-none pr-4 text-right space-y-1">${lineNumbers}</div><div class="space-y-1 text-neutral-300">${codeLines}</div>`;
+  ['main', 'aimbot', 'esp'].forEach(k => {
+    const btn = document.getElementById(`tab-${k}`);
+    if (btn) btn.className = k === key ? "px-4 py-2.5 text-white border-r border-white/10 tab-active transition" : "px-4 py-2.5 border-r border-white/10 text-neutral-500 hover:text-white transition";
+  });
+}
+
+// ==================== FAQ ====================
+const faqs = [
+  { q: "How do I use the Free Fire Sensi Packs?", a: "Open the Sensi Packs page, pick a pack, click 'Copy Sensi', then paste or manually enter the values into Free Fire settings." },
+  { q: "Which sensitivity pack is best for headshots?", a: "For close-to-mid range drag headshots, try 'Nebula One-Tap', 'Prime Headshot', or 'Inferno X'." },
+  { q: "Is Prime Aimbot compatible with 4-finger claw?", a: "Yes. Packs like 'Alpha Claw', 'Titan Strike', and 'Inferno X' are tuned for 4-finger claw." },
+  { q: "Does sensitivity depend on my DPI?", a: "Every pack lists recommended DPI (375–480). Adjust General sensitivity by ±2–4 if using a different DPI." }
+];
+
+function renderFAQs() {
+  const list = document.getElementById('faq-list');
+  if (!list) return;
+  list.innerHTML = faqs.map((f, idx) => `
+    <div class="rounded-xl border border-white/10 bg-white/[0.02] overflow-hidden">
+      <button onclick="toggleFAQ(${idx})" class="w-full flex items-center justify-between p-5 text-left font-semibold text-sm sm:text-base hover:bg-white/[0.03] transition">
+        <span>${f.q}</span><span id="faq-icon-${idx}" class="text-neutral-400">+</span>
+      </button>
+      <div id="faq-body-${idx}" class="hidden px-5 pb-5 text-sm text-neutral-400 leading-relaxed border-t border-white/5 pt-3">${f.a}</div>
+    </div>`).join('');
+}
+function toggleFAQ(idx) {
+  const body = document.getElementById(`faq-body-${idx}`);
+  const icon = document.getElementById(`faq-icon-${idx}`);
+  body.classList.toggle('hidden');
+  icon.textContent = body.classList.contains('hidden') ? '+' : '−';
+}
+
+// ==================== SENSITIVITY PACKS (30 TOTAL / 3 PAGES) ====================
+const sensiPacks = [
+  { id: 1, name: "Nebula One-Tap", tag: "drag", general: 98, redDot: 95, scope2x: 90, scope4x: 85, sniper: 60, dpi: 420, desc: "Ultra-fast drag headshot preset for close-mid range." },
+  { id: 2, name: "Prime Headshot", tag: "drag", general: 100, redDot: 98, scope2x: 92, scope4x: 88, sniper: 65, dpi: 450, desc: "Maximum lock-on speed for aggressive rushers." },
+  { id: 3, name: "Rush Demon", tag: "drag", general: 96, redDot: 99, scope2x: 85, scope4x: 80, sniper: 55, dpi: 400, desc: "Optimized for MP40 and shotgun close-range flicks." },
+  { id: 4, name: "Drag Pro X", tag: "drag", general: 95, redDot: 96, scope2x: 88, scope4x: 82, sniper: 62, dpi: 430, desc: "Balanced drag sensitivity for consistent headshots." },
+  { id: 5, name: "Ghost Reflex", tag: "drag", general: 97, redDot: 94, scope2x: 89, scope4x: 84, sniper: 58, dpi: 415, desc: "Smooth tracking with instant target snapping." },
+  { id: 6, name: "Sniper Zero", tag: "sniper", general: 92, redDot: 93, scope2x: 86, scope4x: 90, sniper: 75, dpi: 380, desc: "Long-range AWM and Kar98k precision pack." },
+  { id: 7, name: "Apex Predator", tag: "claw", general: 99, redDot: 97, scope2x: 91, scope4x: 86, sniper: 64, dpi: 440, desc: "All-rounder tier-1 tournament setup." },
+  { id: 8, name: "Flash Strike", tag: "drag", general: 94, redDot: 95, scope2x: 84, scope4x: 79, sniper: 56, dpi: 410, desc: "Fast red-dot flicks for close-quarter combat." },
+  { id: 9, name: "Vortex Lock", tag: "drag", general: 96, redDot: 92, scope2x: 87, scope4x: 83, sniper: 60, dpi: 425, desc: "Stable recoil control with fast horizontal drag." },
+  { id: 10, name: "Titan Strike", tag: "claw", general: 100, redDot: 96, scope2x: 93, scope4x: 89, sniper: 68, dpi: 460, desc: "High-sensitivity beast mode for 4-finger claw." },
+  { id: 11, name: "Shadow Flick", tag: "drag", general: 95, redDot: 97, scope2x: 86, scope4x: 81, sniper: 59, dpi: 405, desc: "Low-latency flick shots for 2-finger players." },
+  { id: 12, name: "Venom Rush", tag: "drag", general: 98, redDot: 99, scope2x: 90, scope4x: 85, sniper: 63, dpi: 435, desc: "Close-range MP40 and UMP spray headshot pack." },
+  { id: 13, name: "Cobra Aim", tag: "claw", general: 93, redDot: 94, scope2x: 88, scope4x: 87, sniper: 70, dpi: 390, desc: "Balanced mid-range AR and SMG control." },
+  { id: 14, name: "Blaze Track", tag: "drag", general: 97, redDot: 95, scope2x: 89, scope4x: 84, sniper: 61, dpi: 420, desc: "Smooth drag movement for moving targets." },
+  { id: 15, name: "Frost Bite", tag: "sniper", general: 91, redDot: 92, scope2x: 85, scope4x: 83, sniper: 66, dpi: 375, desc: "Cool and controlled sensitivity for ranked matches." },
+  { id: 16, name: "Thunder Tap", tag: "claw", general: 99, redDot: 98, scope2x: 92, scope4x: 88, sniper: 67, dpi: 455, desc: "Instant one-tap M1887 and Woodpecker setup." },
+  { id: 17, name: "Phantom Eye", tag: "sniper", general: 96, redDot: 93, scope2x: 87, scope4x: 85, sniper: 69, dpi: 410, desc: "Precision red-dot tracking for mid-range duels." },
+  { id: 18, name: "Inferno X", tag: "claw", general: 100, redDot: 99, scope2x: 94, scope4x: 90, sniper: 72, dpi: 470, desc: "Extreme speed drag pack for pro 4-finger claw." },
+  { id: 19, name: "Slayer Pro", tag: "drag", general: 94, redDot: 96, scope2x: 86, scope4x: 82, sniper: 60, dpi: 400, desc: "Consistent headshot rate in squad rush." },
+  { id: 20, name: "Pulse Fire", tag: "drag", general: 97, redDot: 95, scope2x: 88, scope4x: 84, sniper: 62, dpi: 425, desc: "Responsive aim with minimal overshoot." },
+  { id: 21, name: "Neon Drag", tag: "drag", general: 98, redDot: 97, scope2x: 91, scope4x: 86, sniper: 64, dpi: 430, desc: "High-speed drag headshots for close-mid battles." },
+  { id: 22, name: "Zero Recoil", tag: "sniper", general: 92, redDot: 94, scope2x: 87, scope4x: 88, sniper: 71, dpi: 385, desc: "Stability-focused pack for long-range AR beams." },
+  { id: 23, name: "Alpha Claw", tag: "claw", general: 99, redDot: 98, scope2x: 93, scope4x: 89, sniper: 66, dpi: 450, desc: "Built specifically for 4-finger claw players." },
+  { id: 24, name: "Deadshot V2", tag: "drag", general: 96, redDot: 95, scope2x: 89, scope4x: 83, sniper: 61, dpi: 415, desc: "Classic one-tap sensitivity with modern tuning." },
+  { id: 25, name: "Storm Lock", tag: "drag", general: 95, redDot: 93, scope2x: 86, scope4x: 81, sniper: 58, dpi: 405, desc: "Quick target switching in 1v4 clutch scenarios." },
+  { id: 26, name: "Toxic Aim", tag: "drag", general: 97, redDot: 99, scope2x: 90, scope4x: 85, sniper: 63, dpi: 440, desc: "Aggressive close-range shotgun and SMG pack." },
+  { id: 27, name: "Cyber Snap", tag: "claw", general: 100, redDot: 96, scope2x: 92, scope4x: 87, sniper: 65, dpi: 460, desc: "Fast crosshair snap for instant headshots." },
+  { id: 28, name: "Rogue Drag", tag: "drag", general: 94, redDot: 97, scope2x: 85, scope4x: 80, sniper: 57, dpi: 410, desc: "High red-dot sensitivity for tight drags." },
+  { id: 29, name: "Elite Sense", tag: "sniper", general: 96, redDot: 94, scope2x: 88, scope4x: 86, sniper: 68, dpi: 420, desc: "Tournament-balanced sensi for all weapons." },
+  { id: 30, name: "Prime Ultimate", tag: "claw", general: 100, redDot: 99, scope2x: 95, scope4x: 91, sniper: 74, dpi: 480, desc: "The ultimate Prime Aimbot headshot configuration." }
+];
+
+let currentSensiPage = 1;
+let currentFilter = 'all';
+const itemsPerPage = 10;
+
+function getFilteredPacks() {
+  const query = (document.getElementById('sensi-search')?.value || '').toLowerCase().trim();
+  return sensiPacks.filter(p => {
+    const matchesFilter = currentFilter === 'all' || p.tag === currentFilter;
+    const matchesQuery = !query || p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+    return matchesFilter && matchesQuery;
+  });
+}
+
+function renderSensiPage() {
+  const grid = document.getElementById('sensi-grid');
+  if (!grid) return;
+  const filtered = getFilteredPacks();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / itemsPerPage));
+  if (currentSensiPage > totalPages) currentSensiPage = totalPages;
+  const start = (currentSensiPage - 1) * itemsPerPage;
+  const pageItems = filtered.slice(start, start + itemsPerPage);
+
+  if (pageItems.length === 0) {
+    grid.innerHTML = '';
+    document.getElementById('sensi-empty').classList.remove('hidden');
+    document.getElementById('pagination-wrapper').classList.add('hidden');
+    return;
+  }
+  document.getElementById('sensi-empty').classList.add('hidden');
+  document.getElementById('pagination-wrapper').classList.remove('hidden');
+
+  grid.innerHTML = pageItems.map((pack, i) => `
+    <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4 hover:border-white/25 transition flex flex-col justify-between animate-fade-up" style="animation-delay: ${i * 0.04}s">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[10px] font-mono text-neutral-400 uppercase">Pack #${pack.id}</span>
+          <span class="text-[10px] font-mono bg-white/10 px-2 py-0.5 rounded text-white">DPI ${pack.dpi}</span>
+        </div>
+        <h3 class="font-bold text-base text-white">${pack.name}</h3>
+        <p class="text-xs text-neutral-400 mt-1 mb-3 leading-relaxed">${pack.desc}</p>
+        <div class="space-y-1 text-xs font-mono bg-black/50 rounded-xl p-3 border border-white/5">
+          <div class="flex justify-between"><span class="text-neutral-500">General</span><span class="text-white">${pack.general}</span></div>
+          <div class="flex justify-between"><span class="text-neutral-500">Red Dot</span><span class="text-white">${pack.redDot}</span></div>
+          <div class="flex justify-between"><span class="text-neutral-500">2x Scope</span><span class="text-white">${pack.scope2x}</span></div>
+          <div class="flex justify-between"><span class="text-neutral-500">4x Scope</span><span class="text-white">${pack.scope4x}</span></div>
+          <div class="flex justify-between"><span class="text-neutral-500">Sniper</span><span class="text-white">${pack.sniper}</span></div>
+        </div>
+      </div>
+      <button onclick="copySensi(${pack.id})" class="mt-4 w-full bg-white text-black text-xs font-bold py-2 rounded-xl hover:bg-neutral-200 transition">Copy Sensi</button>
+    </div>`).join('');
+
+  [1, 2, 3].forEach(p => {
+    const btn = document.getElementById(`sensi-page-${p}`);
+    if (!btn) return;
+    btn.classList.toggle('hidden', p > totalPages);
+    btn.className = p === currentSensiPage ? "w-10 h-10 rounded-xl border border-white/20 bg-white text-black font-bold text-sm transition" : "w-10 h-10 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-sm font-medium transition";
+  });
+  document.getElementById('btn-prev').disabled = currentSensiPage === 1;
+  document.getElementById('btn-next').disabled = currentSensiPage === totalPages;
+}
+
+function filterSensi(tag) {
+  currentFilter = tag; currentSensiPage = 1;
+  ['all', 'drag', 'claw', 'sniper'].forEach(t => {
+    const btn = document.getElementById(`filter-${t}`);
+    if (btn) btn.className = t === tag ? "filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-black transition" : "filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/5 border border-white/10 text-neutral-300 hover:bg-white/10 transition";
+  });
+  renderSensiPage();
+}
+function setSensiPage(p) { currentSensiPage = p; renderSensiPage(); }
+function changeSensiPage(d) {
+  const totalPages = Math.max(1, Math.ceil(getFilteredPacks().length / itemsPerPage));
+  const next = currentSensiPage + d;
+  if (next >= 1 && next <= totalPages) { currentSensiPage = next; renderSensiPage(); }
+}
+function copySensi(id) {
+  const pack = sensiPacks.find(p => p.id === id);
+  if (!pack) return;
+  const text = `🔥 ${pack.name} (DPI ${pack.dpi}) | General: ${pack.general}, Red Dot: ${pack.redDot}, 2x: ${pack.scope2x}, 4x: ${pack.scope4x}, Sniper: ${pack.sniper}`;
+  navigator.clipboard.writeText(text).then(() => showToast(`Copied "${pack.name}" sensitivity!`));
+}
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.remove('translate-y-24', 'opacity-0');
+  setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 2200);
+}
+
+// ==================== NAVIGATION & MODAL ====================
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+function toggleMobileMenu() {
+  document.getElementById('mobile-menu')?.classList.toggle('hidden');
+}
+function openDownloadModal() {
+  const modal = document.getElementById('download-modal');
+  if (!modal) return;
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+  document.getElementById('download-bar').style.width = '0%';
+  document.getElementById('download-percent').textContent = '0%';
+  document.getElementById('download-status').textContent = 'Ready to download';
+  document.getElementById('btn-start-download').disabled = false;
+  document.getElementById('btn-start-download').textContent = 'Start Download';
+}
+function closeDownloadModal() {
+  const modal = document.getElementById('download-modal');
+  if (!modal) return;
+  modal.classList.add('hidden'); modal.classList.remove('flex');
+}
+function startDownload() {
+  const btn = document.getElementById('btn-start-download');
+  const bar = document.getElementById('download-bar');
+  const pct = document.getElementById('download-percent');
+  const status = document.getElementById('download-status');
+  btn.disabled = true; btn.textContent = 'Downloading...';
+  let progress = 0;
+  const interval = setInterval(() => {
+    progress += Math.floor(Math.random() * 15) + 8;
+    if (progress >= 100) {
+      progress = 100; clearInterval(interval);
+      bar.style.width = '100%'; pct.textContent = '100%';
+      status.textContent = 'Download complete!';
+      btn.textContent = 'Completed ✓';
+      showToast('Prime Aimbot v2.0.4 downloaded!');
+    } else {
+      bar.style.width = `${progress}%`; pct.textContent = `${progress}%`;
+      status.textContent = 'Downloading PrimeAimbot_v2.0.4.zip...';
+    }
+  }, 220);
+}
+
+// ==================== INIT ====================
+document.addEventListener('DOMContentLoaded', () => {
+  if (document.getElementById('code-container')) switchCodeTab('main');
+  renderFAQs();
+  renderSensiPage();
+  const urlParams = new URLSearchParams(window.location.search);
+  const pageParam = urlParams.get('page');
+  if (pageParam && [1, 2, 3].includes(Number(pageParam))) setSensiPage(Number(pageParam));
+});

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Fire Sensi Packs — Prime Aimbot</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-grid relative min-h-screen selection:bg-white selection:text-black">
+  <div class="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_25%,rgba(255,255,255,0.06),transparent_60%)] z-0"></div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-4 z-50 max-w-6xl mx-auto px-4">
+    <nav class="nav-blur border border-white/10 rounded-2xl px-4 py-3 flex items-center justify-between shadow-2xl">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
+        </div>
+        <span class="font-bold text-lg tracking-tight">Prime Aimbot</span>
+      </a>
+      <div class="hidden md:flex items-center gap-1 text-sm font-medium text-neutral-400">
+        <a href="index.html" class="px-4 py-1.5 rounded-lg hover:text-white transition">Home</a>
+        <a href="sensi.html" class="px-4 py-1.5 rounded-lg bg-white/10 text-white transition">Sensi Packs</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pt-12 pb-24 relative z-10">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-mono uppercase tracking-widest text-neutral-400 bg-white/5 border border-white/10 px-3 py-1 rounded-full">Free Fire Headshot Packs</span>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mt-4 text-glow">Free Fire <span class="text-neutral-400">Sensi Packs</span></h1>
+      <p class="text-neutral-400 mt-3 text-sm sm:text-base">30 pro-level headshot sensitivity presets across 3 pages (10 per page).</p>
+    </div>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="filterSensi('all')" id="filter-all" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-black transition">All (30)</button>
+        <button onclick="filterSensi('drag')" id="filter-drag" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/5 border border-white/10 text-neutral-300 hover:bg-white/10 transition">Drag / One-Tap</button>
+        <button onclick="filterSensi('claw')" id="filter-claw" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/5 border border-white/10 text-neutral-300 hover:bg-white/10 transition">4-Finger Claw</button>
+        <button onclick="filterSensi('sniper')" id="filter-sniper" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/5 border border-white/10 text-neutral-300 hover:bg-white/10 transition">Sniper</button>
+      </div>
+      <input id="sensi-search" oninput="renderSensiPage()" type="text" placeholder="Search pack name..." class="w-full sm:w-64 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/30 transition">
+    </div>
+
+    <div id="sensi-grid" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+    <div id="sensi-empty" class="hidden text-center py-16 border border-white/10 rounded-2xl bg-white/[0.02]"><p class="text-neutral-400 text-sm">No sensitivity packs match your search.</p></div>
+
+    <div id="pagination-wrapper" class="flex items-center justify-center gap-2 mt-10">
+      <button onclick="changeSensiPage(-1)" id="btn-prev" class="px-4 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-sm font-medium transition disabled:opacity-40">← Prev</button>
+      <button id="sensi-page-1" onclick="setSensiPage(1)" class="w-10 h-10 rounded-xl border border-white/20 bg-white text-black font-bold text-sm transition">1</button>
+      <button id="sensi-page-2" onclick="setSensiPage(2)" class="w-10 h-10 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-sm font-medium transition">2</button>
+      <button id="sensi-page-3" onclick="setSensiPage(3)" class="w-10 h-10 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-sm font-medium transition">3</button>
+      <button onclick="changeSensiPage(1)" id="btn-next" class="px-4 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-sm font-medium transition disabled:opacity-40">Next →</button>
+    </div>
+
+    <div class="text-center mt-8">
+      <a href="index.html" class="text-sm text-neutral-400 hover:text-white underline underline-offset-4 transition">← Back to Home</a>
+    </div>
+  </main>
+
+  <div id="toast" class="fixed bottom-6 right-6 z-[110] bg-white text-black font-semibold text-sm px-4 py-3 rounded-xl shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">Copied!</div>
+  <script src="script.js"></script>
+</body>
+</html>
